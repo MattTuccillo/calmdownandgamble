@@ -1,85 +1,60 @@
-#Roll Button
+# Buttons
 
-#This command will roll for the user. Uses function CDG_OnClickROLL
+This document describes the current button layout and behavior used by the addon UI.
 
-			<Button name="CDG_ROLL_Button" inherits="OptionsButtonTemplate" movable="true" text="ROLL!">
-				<Anchors>
-					<Anchor point="BOTTOM">
-						<Offset x="-105" y="35" />
-					</Anchor>
-				</Anchors>
-				<Scripts>
-					<OnClick>
-						CDG_OnClickROLL();
-					</OnClick>
-				</Scripts>
-			</Button>
+## Main Window
 
-			
-#Entry button
+The main host window contains two groups of controls.
 
-#This button will notify users the game has begun and entries are now accepted. Should also announce game mode and wager.
-#Button click executes CDG_OnClickEntry
+### Player Controls
 
-			<Button name="CDG_Entry_Button" inherits="OptionsButtonTemplate" text="Entries">
-				<Anchors>
-					<Anchor point="BOTTOM">
-						<Offset x="-105" y="75" />
-					</Anchor>
-				</Anchors>
-				<Scripts>
-					<OnClick>
-						CDG_OnClickEntry();
+These buttons are shown along the top of the main window:
 
-					</OnClick>
-				</Scripts>
-			</Button>
-			
-	
-#Last call button
+- `Enter`
+  Sends `1` to the currently selected chat channel to enter the active game.
+- `Roll!`
+  Runs `/roll` using the current game mode's roll range.
+- `Payout`
+  Opens trade with the winner, or fills in the trade money if the trade window is already open.
 
-#This button will shout 'Last call!' and then after 10 seconds, inform everyone that entries are closed and they can ROLL! 
-#Clicking this button executes CDG_OnClickLASTCALL
+### Host Controls
 
- 			<Button name="CDG_LASTCALL_Button" inherits="OptionsButtonTemplate" movable="true" text="Last Call">
-				<Anchors>
-					<Anchor point="BOTTOM">
-						<Offset x="-105" y="55" />
-					</Anchor>
-				</Anchors>
-				<Scripts>
-					<OnClick>
-						CDG_OnClickLASTCALL();
-					</OnClick>
-				</Scripts>
-			</Button>
-			
-#X for the top right Corner?
-			<Button name="CDG_Close" inherits="UIPanelCloseButton">
-				<Anchors>
-					<Anchor point="TOPRIGHT" relativeTo="CDG_Frame" relativePoint="TOPRIGHT">
-						<Offset>
-							<AbsDimension x="7" y="6"/>
-						</Offset>
-					</Anchor>
-				</Anchors>
-			</Button>		
+These controls are shown below the player row:
 
-#Stats Button
+- Gold amount entry
+  Sets the wager or base value used when a new game starts.
+- `NewGame` / `LastCall` / `StartRoll` / `Status`
+  This is a single stage button whose label changes as the game advances.
+  - `NewGame` creates a fresh game using the selected game mode and current gold amount.
+  - `LastCall` announces the final call for entries and starts a 10 second countdown.
+  - `StartRoll` immediately closes entry and begins the rolling phase.
+  - `Status` prints which players still need to roll.
+- Game mode button
+  Cycles through the available game modes.
+- Chat channel button
+  Cycles through the available chat targets:
+  - Raid
+  - Party
+  - Guild
+  - Say
+  - Custom channel
+- `Reset`
+  Stops the current game and clears the active state.
 
-#This button will post the highest and lowest scores in chat, using command CDG_OnClickSTATS	
+## Client Window
 
-<Button name="CDG_STATS_Button" inherits="OptionsButtonTemplate" movable="true" text="Stats">
-				<Anchors>
-					<Anchor point="BOTTOM">
-						<Offset x="105" y="35" />
-					</Anchor>
-				</Anchors>
-				<Scripts>
-					<OnClick>
-						CDG_OnClickSTATS();
-					</OnClick>
-				<OnLoad>CDG_STATS_Button.tooltipText="Show's all user stats."</OnLoad>
-				</Scripts>
-			</Button>
-			
+The client popup window contains three buttons:
+
+- `Enter`
+  Sends `1` to the active game channel.
+- `Roll`
+  Rolls the correct range for the active game.
+- `Payout`
+  Opens trade with the winner or fills the trade amount if trade is already open.
+
+## Window Behavior
+
+- Closing either window hides it and saves its position/state.
+- Right-clicking the main host window switches to the client window.
+- Right-clicking the client window switches back to the host window.
+- The minimap icon toggles between the host and client windows.

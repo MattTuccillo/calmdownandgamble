@@ -1,110 +1,76 @@
-# Calm Down and Gamble!
+# Calm Down and Gamble
 
-This addon was created to compete with addons like Cross Gambling.
-CalmDownandGambling  brings more channel options (Say, Party, Raid), and FOUR
-NEW game modes (Yahtzee, High-Low, Inverse, MiddleMan)! *Taking Suggestions For
-More Game Modes!!*
+Calm Down and Gamble is a WoW addon for running gambling games through chat with a lightweight host window and client popup.
 
+## Game Modes
 
-## GameModes
-There are 4 game modes togglable by continuing the press the game mode button.
-It will cycle through all 4 game modes. 
+The addon currently supports these game modes:
 
-#### High-Low
-Game Mode where the highest roller gets paid by the lowest roller the
-difference in their rolls.
+### HiLo
 
-#### Inverse
-The flip of high-low the lowest roller gets paid the difference by the highest.
+Highest roll wins. Lowest roll pays the difference between the two rolls.
 
-#### Big TWOS
-Big Twos is like High-Low but the only rolls go 1-2. If you like tiebreakers
-and suspense, this game is for you. The gold amount in the box corresponds to
-the bet for the game. 
+### Inverse
 
-#### MiddleMan
-In this game mode the Median roller gets paid the difference between his roll
-and the highest and lowest roll by the respective rollers.
+Lowest roll wins. Highest roll pays the difference between the two rolls.
 
-#### Yahtzee
-Based on the classic game Yahtzee this game mode has players roll 5 digit
-numbers, scoring more points for duplicate numbers (i.e. 55555 is worth more
-than 99123). The game scores all the players, lists the rankings in order, and
-pays out what the user of the addon has decided for the game (textbox entry). 
+### Big2s
 
-### Slash Commands
-*/cdgreset* - Resets the rankings
+Players roll from 1 to 2. The gold amount is the wager.
 
-*/cdgshow*  - Show the Casino UI
+### LilOnes
 
-*/cdghide*  - Hide the Casino UI
+Players roll from 1 to 2, but the low roll wins. The gold amount is the wager.
 
-### Buttons
-*NewGame* - Start a new game of CalmDown and gamble with the current gold
-amount and game mode.
+### Yahtzee
 
-*LastCall* - If the game is currently accepting entries will set a timer and
-start rolls in 10 seconds. If the game is accepting rolls will print who still
-needs to roll. 
+Players roll a five-digit number and are scored based on duplicate digits and hand quality.
 
-*StartRolls* - Start accepting Rolls immediately
+### Curling
 
-*Enter Me* - Will print a 1 in the current chat channel to enter you in the
-game
+Players roll toward a hidden target number. The closest roll wins.
 
-*Roll for Me* - Will roll the correct range for you based on the game mode
-settings
+## Main Window
 
-*Print Stats* - Prints the ranking history that the current users casino has
-presided over
+The main casino window lets the host:
 
-*Print Bans* - Lists all of the bans currently saved in the game
+- Set the gold amount
+- Change game mode
+- Change chat channel
+- Start a game
+- Send last call
+- Start rolls
+- Show status
+- Reset the current game
+- Roll or enter from the host client
+- Open trade for payout
 
-*Chat Channel Toggle* - Button name displays what channel the game is currently
-running in. Click button to cycle through chat options.
+## Client Window
 
-*Game Mode Toggle* - Button name displays current game mode. Click button to
-toggle through options
+The client window can:
 
-*Reset* - Stop the currently active game. 
+- Enter the current game
+- Roll the correct range
+- Open trade with the winner after results are announced
 
-## *New* Calm Down and Gamble CLIENT
-New with the latest release we've added a client window! If someone in your
-guild or group is running a Calm Down and Gamble Casino and you have this addon
-installed when they start a game you will be presented with a pop up that helps
-you gamble!
+## Slash Commands
 
-### Slash Commands
-*/cdgcshow* - Shows the calm down and gamble client. Not necessary as it shows
-up when a new game is started, but if you want to bring it up ahead of time you
-can
+Current supported commands:
 
-*/cdgchide* - Hides the client
+- `/cdg`
+- `/cdg help`
+- `/cdg auto`
+- `/cdg stats`
+- `/cdg ban <player>`
+- `/cdg unban <player>`
+- `/cdg resetStats`
+- `/cdg resetBans`
+- `/cdg join [channel]`
+- `/cdg leave`
 
-*/cdgcdisable* - Disables the auto-opening of the client GUI when a new game
-starts
+## Source Layout
 
-*/cdgcenable* - Enables the auto-opening of the client GUI when a new game
-starts
-
-### Buttons 
-*Roll* - Rolls the correct range based on the current game settings
-
-*Enter* - Enters the current game 
-
-*Trade* - Automatically trade the winner! First button press opens the trade
-window, second button press adds the money. Just spam the button when you lose
-until the winner accepts the trade. 
-
-
-
-## Source Code!!
-https://github.com/manistal/calmdownandgamble
-
-## Special Thanks
-Phones - Developer
-Spikedude - Beta Tester
-
-[Calm Down] US-Magtheridon - Gambling guild with a raiding problem. 
-
-
+- `CalmDownandGamble.lua` handles the host game flow
+- `CDGClient.lua` handles the client popup and helper actions
+- `CDGGameModes.lua` defines game rules and payouts
+- `CDGCommon.lua` contains shared helpers and slash commands
