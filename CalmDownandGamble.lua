@@ -694,7 +694,7 @@ end
 
 function CalmDownandGamble:RollForMe()
 	if self.game.data == nil then 
-		SendSystemMessage("You need an active game for me to roll for you!")
+		self:SystemMessage("You need an active game for me to roll for you!")
 		return
 	end
 	RandomRoll(self.game.data.roll_lower, self.game.data.roll_upper)

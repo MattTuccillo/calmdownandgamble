@@ -74,7 +74,7 @@ function CDGClient:GuildRollCallback(...)
 	-- Dont listen for your own rolls
 	local player, realm = UnitName("player")
 	if (sender ~= player) then
-		SendSystemMessage(roll_text)
+		CalmDownandGamble:SystemMessage(roll_text)
 	end
 end
 

@@ -12,6 +12,7 @@ local tostring, pairs = tostring, pairs
 local PlaySound = PlaySound
 local GetCursorInfo, ClearCursor, GetSpellInfo = GetCursorInfo, ClearCursor, GetSpellInfo
 local CreateFrame, UIParent = CreateFrame, UIParent
+local C_Spell = C_Spell
 local _G = _G
 
 -- Global vars/functions that we don't upvalue since they might get hooked, or upgraded
@@ -46,6 +47,19 @@ end
 local function HideButton(self)
 	self.button:Hide()
 	self.editbox:SetTextInsets(0, 0, 3, 3)
+end
+
+local function GetSpellNameByID(spellID)
+	if GetSpellInfo then
+		return GetSpellInfo(spellID)
+	end
+	if C_Spell and C_Spell.GetSpellName then
+		return C_Spell.GetSpellName(spellID)
+	end
+	if C_Spell and C_Spell.GetSpellInfo then
+		local spellInfo = C_Spell.GetSpellInfo(spellID)
+		return spellInfo and spellInfo.name
+	end
 end
 
 --[[-----------------------------------------------------------------------------
@@ -85,7 +99,7 @@ local function EditBox_OnReceiveDrag(frame)
 	if type == "item" then
 		name = info
 	elseif type == "spell" then
-		name = GetSpellInfo(id, info)
+		name = GetSpellNameByID(id) or info
 	elseif type == "macro" then
 		name = GetMacroInfo(id)
 	end

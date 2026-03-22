@@ -1,11 +1,11 @@
-## Interface: 90105
-## X-Min-Interface: 90105
+## Interface: 120001
+## X-Min-Interface: 120001
 ## X-Min-Interface-Classic: 11402
 ## X-Min-Interface-BCC: 20503
 
 ## Title: CalmDownandGamble
 ## Author: Fuzz Magtheridon-US (Mal'Ganis-US) 
-## Version: 1.13.4
+## Version: 1.13.5
 ## Notes: CALM DOWN AND GAMBLE!
 ## DefaultState: Enabled
 ## LoadOnDemand: 0

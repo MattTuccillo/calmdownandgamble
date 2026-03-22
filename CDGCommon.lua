@@ -48,13 +48,25 @@ function CalmDownandGamble:PrintDebug(msg)
 	if self.DEBUG_ENABLED then self:Print("[CDG_DEBUG] "..msg) end
 end
 
+function CalmDownandGamble:SystemMessage(msg)
+    if SendSystemMessage then
+        SendSystemMessage(msg)
+    else
+        self:Print(msg)
+    end
+end
+
 -- Custom Channel Handling
 -- ==========================
 function CalmDownandGamble:GetCustomChannelName() 
     -- Figure out the Channel Name
-    guildName, guildRankName, guildRankIndex = GetGuildInfo("player")
+    local guildName = GetGuildInfo("player")
+    if not guildName or guildName == "" then
+        return "CalmDownandGamble"
+    end
+
     guildName = string.gsub(guildName, "%s+", "")
-    channel_name = guildName.."Gambling"
+    local channel_name = guildName.."Gambling"
     return channel_name
 end
 
@@ -65,7 +77,11 @@ function CalmDownandGamble:JoinCustomChannel(channel_name)
 
     -- Joining a channel without the slash command is wonky, so kind've abusing the slashcmd list
     SlashCmdList["JOIN"](channel_name)
-    channel_number, channel_string, instanceID = GetChannelName(channel_name)
+    local channel_number = GetChannelName(channel_name)
+    if not channel_number or channel_number == 0 then
+        self:SystemMessage("Unable to join custom channel: "..channel_name)
+        return
+    end
 
     -- Update our references so we send chat to the right place
     self.db.global.custom_channel.index = channel_number
@@ -76,7 +92,9 @@ function CalmDownandGamble:JoinCustomChannel(channel_name)
 end
 
 function CalmDownandGamble:LeaveCustomChannel() 
-    LeaveChannelByName(self.db.global.custom_channel.name)
+    if self.db.global.custom_channel.name ~= "" then
+        LeaveChannelByName(self.db.global.custom_channel.name)
+    end
     self.db.global.custom_channel.index = nil
     self.db.global.custom_channel.name = ""
 end

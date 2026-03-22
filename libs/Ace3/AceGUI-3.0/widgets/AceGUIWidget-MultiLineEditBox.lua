@@ -8,6 +8,7 @@ local pairs = pairs
 -- WoW APIs
 local GetCursorInfo, GetSpellInfo, ClearCursor = GetCursorInfo, GetSpellInfo, ClearCursor
 local CreateFrame, UIParent = CreateFrame, UIParent
+local C_Spell = C_Spell
 local _G = _G
 
 -- Global vars/functions that we don't upvalue since they might get hooked, or upgraded
@@ -30,6 +31,19 @@ function _G.AceGUIMultiLineEditBoxInsertLink(text)
 			editbox:Insert(text)
 			return true
 		end
+	end
+end
+
+local function GetSpellNameByID(spellID)
+	if GetSpellInfo then
+		return GetSpellInfo(spellID)
+	end
+	if C_Spell and C_Spell.GetSpellName then
+		return C_Spell.GetSpellName(spellID)
+	end
+	if C_Spell and C_Spell.GetSpellInfo then
+		local spellInfo = C_Spell.GetSpellInfo(spellID)
+		return spellInfo and spellInfo.name
 	end
 end
 
@@ -106,7 +120,7 @@ end
 local function OnReceiveDrag(self)                                               -- EditBox / ScrollFrame
 	local type, id, info = GetCursorInfo()
 	if type == "spell" then
-		info = GetSpellInfo(id, info)
+		info = GetSpellNameByID(id) or info
 	elseif type ~= "item" then
 		return
 	end
